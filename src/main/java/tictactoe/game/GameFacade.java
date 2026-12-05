@@ -36,6 +36,18 @@ public class GameFacade {
             return;
         }
 
+        gameOver = game.isGameOver();
+        if (gameOver) {
+            char winner = game.getWinner();
+
+            if (winner != ' ') {
+                notifyObservers("Player " + winner + " Wins!");
+            } else {
+                notifyObservers("It's a Tie!");
+            }
+            return;
+        }
+
         char currentTurn = game.getCurrentPlayer();
 
         String status = (vsComputer && currentTurn == 'O')

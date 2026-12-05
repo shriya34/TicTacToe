@@ -33,4 +33,16 @@ public class GameTest {
         assertFalse(game.makeMove(0, 0));
         assertEquals('O', game.getCurrentPlayer());
     }
+
+    @Test
+    void testXWinsTopRow() {
+        game.makeMove(0, 0); // X
+        game.makeMove(1, 0); // O
+        game.makeMove(0, 1); // X
+        game.makeMove(1, 1); // O
+        game.makeMove(0, 2); // X wins
+
+        assertEquals('X', game.getWinner());
+        assertTrue(game.isGameOver());
+    }
 }
