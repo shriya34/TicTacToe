@@ -20,11 +20,11 @@ This project is an object-oriented Tic-Tac-Toe game with an interactive 3x3 Java
 
 ### 3. Strategy Pattern (MoveStrategy, FirstAvailableStrategy, RandomStrategy)
 * Where it is used: tictactoe.strategies.MoveStrategy (interface), tictactoe.strategies.FirstAvailableStrategy (concrete implementation), and tictactoe.strategies.RandomStrategy (concrete implementation), used by tictactoe.players.Player.
-* How it works: Computer players will delegate move selection to a MoveStrategy instance, allowing different behaviors (such as selecting the first available square through FirstAvailableStrategy, choosing a random square through RandomStrategy, or future smart/blocking strategies) to be swapped without changing the Player or Game classes.
+* How it works: Computer players delegate move selection to a MoveStrategy instance, allowing different behaviors (such as selecting the first available square through FirstAvailableStrategy, choosing a random square through RandomStrategy, or future smart/blocking strategies) to be swapped without changing the Player or Game classes.
 
 ### 4. Factory Pattern (PlayerFactory)
 * Where it is used: tictactoe.players.PlayerFactory
-* How it works: Centralizes the creation of Player instances. Rather than having Game or GameFacade manually construct players and bind strategies, PlayerFactory encapsulates the instantiation logic for creating Human players and Computer players configured with their respective symbols ('X' or 'O') and MoveStrategy implementations.
+* How it works: Centralizes the creation of computer Player instances. Rather than having GameFacade directly construct players and their strategies, PlayerFactory creates Player objects configured with a MoveStrategy, such as FirstAvailableStrategy or RandomStrategy.
 
 ---
 
