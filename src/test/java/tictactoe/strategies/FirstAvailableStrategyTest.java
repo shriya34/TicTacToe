@@ -16,6 +16,6 @@ public class FirstAvailableStrategyTest {
         };
 
         int[] move = strategy.chooseMove(board);
-        assertArrayEquals(new int[]{0,2}, move);
+        assertArrayEquals(new int[]{0, 2}, move);
     }
 }

@@ -5,6 +5,7 @@ import tictactoe.strategies.MoveStrategy;
 public class Player {
     private final MoveStrategy strategy;
 
+    // dependency injection for MoveStrategy
     public Player(MoveStrategy strategy) {
         this.strategy = strategy;
     }

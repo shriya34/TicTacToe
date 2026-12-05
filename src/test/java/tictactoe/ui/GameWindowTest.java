@@ -46,14 +46,12 @@ class GameWindowTest {
     @Test
     void testWindowRegistersAsObserverOnCreation() {
         assertSame(window, fakeFacade.registeredObserver,
-                "GameWindow should register itself as a GameObserver via Dependency Injection.");
+                "GameWindow should make itself as a GameObserver via Dependency Injection.");
     }
 
     @Test
     void testBoardButtonClickTriggersFacadeWithCorrectCoordinates() {
-        // clicking row 1, col 2
         window.getBoardButton(1, 2).doClick();
-
         assertEquals(1, fakeFacade.lastClickedRow);
         assertEquals(2, fakeFacade.lastClickedCol);
     }
@@ -69,13 +67,13 @@ class GameWindowTest {
         window.onGameStateChanged(grid, "Player X's Turn", false);
 
         assertEquals("X", window.getBoardButton(0, 0).getText());
-        assertFalse(window.getBoardButton(0, 0).isEnabled(), "Occupied cell (0,0) should be disabled");
+        assertFalse(window.getBoardButton(0, 0).isEnabled());
 
         assertEquals("O", window.getBoardButton(1, 1).getText());
-        assertFalse(window.getBoardButton(1, 1).isEnabled(), "Occupied cell (1,1) should be disabled");
+        assertFalse(window.getBoardButton(1, 1).isEnabled());
 
         assertEquals("", window.getBoardButton(0, 1).getText());
-        assertTrue(window.getBoardButton(0, 1).isEnabled(), "Empty cell (0,1) should remain enabled");
+        assertTrue(window.getBoardButton(0, 1).isEnabled());
         assertEquals("Player X's Turn", window.getStatusLabel().getText());
     }
 
@@ -92,23 +90,20 @@ class GameWindowTest {
         assertEquals("Player X Wins!", window.getStatusLabel().getText());
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                assertFalse(window.getBoardButton(r, c).isEnabled(),
-                        "All buttons should be disabled when isGameOver is true");
+                assertFalse(window.getBoardButton(r, c).isEnabled());
             }
         }
     }
 
     @Test
     void testModeSelectionAndRestartButtonTriggerNewGame() {
-        // switch to player vs computer mode
         window.getPvcRadioButton().doClick();
         assertTrue(fakeFacade.startNewGameCalled);
-        assertTrue(fakeFacade.lastVsComputerMode, "Should start a PvC game when PvC radio is clicked");
+        assertTrue(fakeFacade.lastVsComputerMode);
 
-        // reset spy flag and test restart button
         fakeFacade.startNewGameCalled = false;
         window.getRestartButton().doClick();
-        assertTrue(fakeFacade.startNewGameCalled, "Clicking Restart should trigger startNewGame");
-        assertTrue(fakeFacade.lastVsComputerMode, "Restart should preserve currently selected PvC mode");
+        assertTrue(fakeFacade.startNewGameCalled);
+        assertTrue(fakeFacade.lastVsComputerMode);
     }
 }

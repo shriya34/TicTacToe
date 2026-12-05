@@ -15,7 +15,7 @@ public class GameWindow extends JFrame implements GameObserver {
     private final JRadioButton pvcRadioButton;
     private final JButton restartButton;
 
-    // dependency injection - GameFacade is passed into GameWindow
+    // dependency injection, GameFacade is passed into GameWindow
     public GameWindow(GameFacade gameFacade) {
         this.gameFacade = gameFacade;
         this.boardButtons = new JButton[3][3];
@@ -34,7 +34,7 @@ public class GameWindow extends JFrame implements GameObserver {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        // top panel - status and mode selection
+        // status and mode selection
         JPanel topPanel = new JPanel(new GridLayout(2, 1));
         statusLabel.setFont(new Font("Arial", Font.BOLD, 18));
         topPanel.add(statusLabel);
@@ -46,16 +46,14 @@ public class GameWindow extends JFrame implements GameObserver {
         JPanel modePanel = new JPanel(new FlowLayout());
         modePanel.add(pvpRadioButton);
         modePanel.add(pvcRadioButton);
-
         topPanel.add(modePanel);
 
-        // switching mode starts a new game in that mode
         pvpRadioButton.addActionListener(e -> gameFacade.startNewGame(false));
         pvcRadioButton.addActionListener(e -> gameFacade.startNewGame(true));
 
         add(topPanel, BorderLayout.NORTH);
 
-        // center panel - 3x3 board
+        // 3x3 board
         JPanel boardPanel = new JPanel(new GridLayout(3, 3, 5, 5));
         Font buttonFont = new Font("Arial", Font.BOLD, 48);
 
@@ -75,7 +73,7 @@ public class GameWindow extends JFrame implements GameObserver {
         }
         add(boardPanel, BorderLayout.CENTER);
 
-        // bottom panel - restart button
+        //  restart button
         JPanel bottomPanel = new JPanel(new FlowLayout());
         restartButton.setFont(new Font("Arial", Font.PLAIN, 16));
         restartButton.addActionListener(e -> {
@@ -96,31 +94,24 @@ public class GameWindow extends JFrame implements GameObserver {
                 char mark = boardGrid[row][col];
                 String text = (mark == 'X' || mark == 'O') ? String.valueOf(mark) : "";
                 boardButtons[row][col].setText(text);
-                // disable clicked cells or all cells if the game is over
                 boardButtons[row][col].setEnabled(!isGameOver && text.isEmpty());
             }
         }
-
     }
 
-    // run this for ui to pop-up :)
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             GameFacade facade = new GameFacade();
             GameWindow window = new GameWindow(facade);
-            window.setLocationRelativeTo(null); // Center on screen
+            window.setLocationRelativeTo(null);
             window.setVisible(true);
             facade.startNewGame(false);
         });
     }
 
     public JButton getBoardButton(int row, int col) { return boardButtons[row][col]; }
-
     public JLabel getStatusLabel() { return statusLabel; }
-
     public JButton getRestartButton() { return restartButton; }
-
     public JRadioButton getPvpRadioButton() { return pvpRadioButton; }
-
     public JRadioButton getPvcRadioButton() { return pvcRadioButton; }
 }

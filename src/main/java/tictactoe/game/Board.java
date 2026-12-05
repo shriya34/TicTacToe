@@ -1,11 +1,12 @@
 package tictactoe.game;
 
 public class Board {
-    private final char[][] cells = new char[3][3];
+    public static final int SIZE = 3;
+    private final char[][] cells = new char[SIZE][SIZE];
 
     public Board() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
                 cells[row][col] = ' ';
             }
         }
@@ -16,10 +17,12 @@ public class Board {
     }
 
     public boolean placeMark(int row, int col, char mark) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
+        if (mark != 'X' && mark != 'O') {
             return false;
         }
-
+        if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+            return false;
+        }
         if (cells[row][col] != ' ') {
             return false;
         }
@@ -28,6 +31,12 @@ public class Board {
         return true;
     }
 
-    // TODO: reject other marks, only accept 'X'/'O'
-    // TODO: too many magic numbers, could define row/col size with public static final int
+    //  copy of the grid for strategies and observers
+    public char[][] getGridCopy() {
+        char[][] copy = new char[SIZE][SIZE];
+        for (int r = 0; r < SIZE; r++) {
+            System.arraycopy(cells[r], 0, copy[r], 0, SIZE);
+        }
+        return copy;
+    }
 }
